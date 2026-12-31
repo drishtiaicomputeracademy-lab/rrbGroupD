@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RRB Group D CBT Mock</title><link rel=stylesheet href=/static/css/tcs_theme.css><header><b>RRB Group D CEN 01/2027 - CBT Mock</b></header><main id=r></main><script>
+const d=JSON.parse(sessionStorage.res||'null');if(!d)location='/';else{
+const L=localStorage.l||'en',S={},W={};
+const N={'Work and Energy':'9 Science Ch 10','Laws of Motion':'9 Science Ch 8','Motion':'9 Science Ch 7','Gravitation':'9 Science Ch 9','Sound':'9 Science Ch 11','Atoms':'9 Science Ch 3','Cell':'9 Science Ch 5','Tissues':'9 Science Ch 6','Electricity':'10 Science Ch 11','Light':'10 Science Ch 9','Chemical Reactions':'10 Science Ch 1','Acids Bases Salts':'10 Science Ch 2','Metals':'10 Science Ch 3','Life Processes':'10 Science Ch 5','Control and Coordination':'10 Science Ch 6','Periodic Table':'10 Science Ch 5, older edition (Periodic Classification)','Nutrition':'10 Science Ch 5 (vitamin list: revise separately)',
+'Number System':'10 Maths Ch 1','LCM and HCF':'10 Maths Ch 1','Trigonometry':'10 Maths Ch 8','Mensuration 2D':'10 Maths Ch 11','Mensuration 3D':'10 Maths Ch 12','Statistics':'10 Maths Ch 13','Simplification':'9 Maths Ch 1','Percentage':'8 Maths Ch 7','Profit and Loss':'8 Maths Ch 7','Discount':'8 Maths Ch 7','Compound Interest':'8 Maths Ch 7','Simple Interest':'8 Maths Ch 7','Ratio':'8 Maths Ch 7','Time and Work':'8 Maths Ch 11','Pipe and Cistern':'8 Maths Ch 11','Speed Time Distance':'8 Maths Ch 11','Trains':'8 Maths Ch 11','Data Interpretation':'9 Maths Ch 12'};
+const tip=k=>N[k]?` → Revise Class ${N[k]} (NCERT)`:'';let c=0,w=0;
+d.q.forEach((q,i)=>{const s=S[q.section]??={n:0,c:0,w:0,t:0},a=d.ans[i];s.n++;s.t+=d.t[i];
+if(a===q.answer){c++;s.c++}else if(a!=null){w++;s.w++}
+if((a!=null&&a!==q.answer)||d.t[i]>90)W[q.topic]=(W[q.topic]||0)+1});
+const net=c-w/3,pct=x=>x.toFixed(1),esc=s=>String(s).replace(/</g,'&lt;');
+r.innerHTML=`<h2>Net score ${net.toFixed(2)} / ${d.q.length}</h2><p>Attempted ${c+w} · Correct ${c} · Wrong ${w} · Negative ${(w/3).toFixed(2)} · Accuracy ${pct(c+w?100*c/(c+w):0)}% · Rough percentile (not official) ${Math.round(Math.max(1,Math.min(99,100*net/d.q.length)))}</p>
+<table><tr><th>Subject<th>Correct<th>Wrong<th>Accuracy<th>Time</tr>${Object.entries(S).map(([k,s])=>`<tr><td>${k}<td>${s.c}/${s.n}<td>${s.w}<td>${pct(s.c+s.w?100*s.c/(s.c+s.w):0)}%<td>${pct(s.t/60)} min`).join('')}</table>
+<h3>Focus Areas / कहाँ ध्यान देने की ज़रूरत है</h3><ul>${Object.entries(W).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li>${k}: ${v} wrong or slow${tip(k)}`).join('')||'<li>None'}</ul>
+<button id=weak>Practice Weak Topics Now</button> <a href=/>New test</a><p>Chapter numbers follow the 2023-24 rationalised NCERT books.</p><h3>Answer Key</h3>`+d.q.map((q,i)=>`<p><b>${i+1}. ${esc(q[L].q)}</b><br>Your answer: ${esc(q[L].options[d.ans[i]]??'—')}<br>Correct: ${esc(q[L].options[q.answer])}<br><i>${esc(q[L].sol)}</i></p>`).join('');
+weak.onclick=()=>location='/exam?'+Object.keys(W).map(t=>'t='+encodeURIComponent(t)).join('&')}
+</script>
