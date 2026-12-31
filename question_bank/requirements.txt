@@ -1,0 +1,7 @@
+pytesseract
+pdf2image
+pypdf
+deep-translator
+requests
+beautifulsoup4
+lxml
